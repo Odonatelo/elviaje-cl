@@ -1,0 +1,36 @@
+.tourmaps .tour-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  background: #e7eddf;
+}
+.tour-lead {
+  padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.5rem, 4vw, 4rem);
+  padding-left: max(4.5vw, calc((100vw - 1120px) / 2));
+}
+.tour-logo { display: block; width: min(190px, 48%); margin-bottom: 2rem; }
+.tourmaps h1 { font-size: clamp(2.6rem, 4.2vw, 4.4rem); max-width: 16ch; }
+.tourmaps h1 em { color: #a34c2b; }
+.tour-cover { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+.tour-gallery, .tour-method .smart-width { display: grid; gap: clamp(1.4rem, 3vw, 3rem); }
+.tour-gallery { grid-template-columns: repeat(3, 1fr); margin: 2.3rem 0 1rem; }
+.tour-gallery img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: white;
+  border-radius: .65rem;
+}
+.tour-gallery a { display: block; }
+.tour-gallery h3 { margin-top: 1.2rem; }
+.tour-gallery p { margin-top: .6rem; font-size: 1rem; }
+.tour-method { background: #ede9dc; }
+.tour-method .smart-width { grid-template-columns: .85fr 1.15fr; align-items: center; }
+.tour-method img { border-radius: .65rem; }
+.tourmaps .tour-credit { font-size: .9rem; margin-bottom: 0; }
+.tour-credit a { text-decoration: underline; }
+@media (max-width: 830px) {
+  .tourmaps .tour-hero, .tour-gallery, .tour-method .smart-width { grid-template-columns: 1fr; }
+  .tourmaps h1 { max-width: 20ch; }
+  .tour-cover { height: auto; }
+  .tour-gallery p { margin-bottom: .5rem; }
+}

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const routes = ['consultoria', 'visitantes', 'comunidad', 'destinos-smart'];
+const routes = ['consultoria', 'visitantes', 'comunidad', 'destinos-smart', 'tourmaps'];
 const html = fs.readFileSync('dist/index.html', 'utf8');
 for (const route of routes) {
   fs.mkdirSync(`dist/${route}`, {recursive:true});
@@ -7,7 +7,12 @@ for (const route of routes) {
     ? html.replaceAll('El Viaje — Consultoría en Interpretación del Patrimonio', 'Gestión de destinos inteligentes · El Viaje')
       .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, '$1Explora el mapa de calor del turismo interno de Chile y conecta la evaluación de viajeros con las decisiones de tu destino.')
     : html;
-  fs.writeFileSync(`dist/${route}/index.html`, page);
+  const output = route === 'tourmaps'
+    ? html.replaceAll('El Viaje — Consultoría en Interpretación del Patrimonio', 'El Viaje y Tourmaps · Mapas turísticos y marketing de destinos')
+      .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, '$1Conoce la colaboración entre El Viaje y Tourmaps en cartografía ilustrada, interpretación del patrimonio y promoción de destinos en Chile.')
+      .replace('</head>', '<meta property="og:image" content="https://www.elviaje.cl/tourmaps/reloncavi.webp" /></head>')
+    : page;
+  fs.writeFileSync(`dist/${route}/index.html`, output);
 }
 fs.writeFileSync('dist/404.html', html);
 fs.writeFileSync('dist/.nojekyll', '');
