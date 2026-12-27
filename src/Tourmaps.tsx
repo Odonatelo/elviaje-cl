@@ -34,6 +34,7 @@ export default function Tourmaps({ siteHref }: { siteHref: (path: string) => str
       <nav aria-label="Navegación principal">
         <a href={siteHref('/consultoria/')}>Consultoría</a>
         <a href={siteHref('/destinos-smart/')}>Destinos SMART</a>
+        <a href={siteHref('/ediciones/')}>Ediciones</a>
         <a href="#proyectos">Proyectos</a>
       </nav>
       <a className="smart-button" href={contact}><MessageCircle size={17} />Conversemos</a>
