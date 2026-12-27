@@ -2,6 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import './editions.css';
 
 const shop = 'https://www.tiendaelviaje.cl/';
+const memorice = shop + 'juego-memorice-chile-nativo-40-piezas-con-especies-nativas-de-la-biodiversidad-chilena';
 const publications = [
   {
     title: 'Felinos de Chile',
@@ -25,6 +26,7 @@ const publications = [
 
 export default function Editions({ siteHref }: { siteHref: (path: string) => string }) {
   const image = (name: string) => siteHref('/ediciones/' + name + '.webp');
+  const palenaMap = siteHref('/ediciones/manos-patagonicas-2021.jpg');
   const contact = 'https://wa.me/56998097010?text=' + encodeURIComponent('Hola, quiero conversar sobre un proyecto editorial con El Viaje.');
   return <div className="smart editions">
     <header className="smart-width smart-nav">
@@ -36,6 +38,7 @@ export default function Editions({ siteHref }: { siteHref: (path: string) => str
         <a href={siteHref('/consultoria/')}>Consultoría</a>
         <a href="#publicaciones">Publicaciones</a>
         <a href="#asesorias">Asesorías</a>
+        <a href="#palena">Mapa de Palena</a>
       </nav>
       <a className="smart-button" href={contact}><MessageCircle size={17} />Conversemos</a>
     </header>
@@ -46,8 +49,9 @@ export default function Editions({ siteHref }: { siteHref: (path: string) => str
           <h1>El Viaje <em>Ediciones</em></h1>
           <p>¿Qué especie dejó esa huella? ¿A qué árbol pertenece esta hoja? Creamos guías, libros y juegos para explorar el patrimonio natural y cultural de Chile. También acompañamos a universidades y gremios turísticos en sus proyectos editoriales.</p>
           <a className="smart-button" href="#publicaciones">Conocer las publicaciones</a>
+          <a className="smart-link editions-shop-link" href={memorice}>Ver Memorice Chile Nativo en la tienda</a>
         </div>
-        <a href={shop + 'juego-memorice-chile-nativo-40-piezas-con-especies-nativas-de-la-biodiversidad-chilena'}>
+        <a href={memorice}>
           <img src={image('memorice')} fetchPriority="high" alt="Memorice Chile Nativo, juego de 40 piezas ilustradas con especies nativas, en el bosque" />
         </a>
       </section>
@@ -78,10 +82,26 @@ export default function Editions({ siteHref }: { siteHref: (path: string) => str
           <figure>
             <a href={shop + 'hojas-nativas-de-chile-guia-de-bolsillo-estilo-pantonera-el-viaje'}>
               <img src={image('pantonera')} alt="Fichas ilustradas de Hojas Nativas de Chile abiertas en abanico" loading="lazy" width="1100" height="825" />
-              <figcaption>Hojas Nativas de Chile · Guía de bolsillo en abanico</figcaption>
+              <figcaption>Hojas Nativas de Chile · Ver la guía en abanico en la tienda</figcaption>
             </a>
           </figure>
         </div>
+      </section>
+      <section id="palena" className="smart-width smart-section" aria-labelledby="palena-title">
+        <div>
+          <p className="smart-kicker">Provincia de Palena · 2021</p>
+          <h2 id="palena-title">Manos de la Patagonia Chilena</h2>
+          <p>El Viaje produjo este mapa ilustrado para un proyecto que el <a className="smart-link" href="https://www.economicas.uach.cl/instituto-de-turismo/">Instituto de Turismo de la Universidad Austral de Chile</a> desarrolló para la cooperativa <strong>Manos Patagónicas</strong>.</p>
+          <p>Entre Futaleufú y Palena, cinco puntos del mapa invitan a conocer a productores locales. El viajero puede ubicar sus talleres, huertos y cervecerías junto a las rutas, los ríos y los servicios del territorio.</p>
+          <a className="smart-button" href={palenaMap}>Ver el mapa a tamaño completo</a>
+          <p className="smart-note">Producción de Juan Castaing. Diseño y diagramación de Carolina Jorquera. Ilustraciones de Delia Sepúlveda y Elvis Salazar.</p>
+        </div>
+        <figure>
+          <a href={palenaMap}>
+            <img src={palenaMap} alt="Mapa ilustrado Manos de la Patagonia Chilena, con rutas y cinco emprendimientos de Futaleufú y Palena" loading="lazy" width="896" height="1280" />
+          </a>
+          <figcaption>Futaleufú y Palena · Cooperativa Manos Patagónicas</figcaption>
+        </figure>
       </section>
     </main>
     <footer>

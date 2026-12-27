@@ -11,6 +11,7 @@
 .editions h1 { font-size: clamp(3.3rem, 6.8vw, 6.6rem); }
 .editions h1 em { display: block; color: #a34c2b; }
 .editions-hero img { width: 100%; height: 100%; object-fit: cover; }
+.editions-shop-link { display: block; margin-top: 1rem; }
 .editions-books { grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2.4rem 0; }
 .editions-books img { width: 100%; height: auto; border-radius: .6rem; }
 .editions-books h3 { margin-top: 1.25rem; }
@@ -20,7 +21,16 @@
 .editions #asesorias .smart-width { gap: 5vw; align-items: center; }
 .editions figure img { border-radius: .8rem; }
 .editions figcaption { font-size: .93rem; margin-top: .7rem; }
+.editions #palena {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  gap: 5vw;
+  align-items: center;
+}
+.editions #palena img { width: 100%; height: auto; }
+.editions #palena figcaption { text-decoration: none; }
 @media (max-width: 800px) {
-  .editions-hero, .editions-books, .editions #asesorias .smart-width { grid-template-columns: 1fr; }
+  .editions-hero, .editions-books, .editions #asesorias .smart-width, .editions #palena { grid-template-columns: 1fr; }
+  .editions .smart-nav nav { flex-wrap: wrap; }
   .editions-books { gap: 3rem; }
 }
