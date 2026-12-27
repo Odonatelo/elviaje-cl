@@ -23,8 +23,12 @@
     "coverage": {
       "comunas": 346,
       "expected": 346,
-      "preliminary_months": ["2026-07", "2026-08", "2026-09"],
-      "places_visualized": 66
+      "preliminary_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ],
+      "places_visualized": 346
     },
     "quality": {
       "totals_check": "pass",
@@ -33,12 +37,11 @@
       "methodological_break": "2025-01 (triangulación -> CDR; 2019-2024 empalmados por SERNATUR)"
     },
     "cadences": {
-      "quarterly_official": "feed/2026-Q3/ranking.json",
-      "monthly_signal": "feed/2026-Q3/monthly_signal.json",
-      "daily_nowcast": "feed/2026-Q3/nowcast.json"
+      "quarterly_official": "feed/heatmap_2026-Q3.geojson"
     },
     "next_update": "2027-01-05T09:00:00-03:00",
-    "attribution": "SERNATUR (Big Data de turismo interno, Nueva Serie Oficial CDR); INE (Censo 2024); Subsecretaría de Turismo (Barómetro de Turismo)",
-    "limits": "No incluye turistas internacionales ni visitas del día. Valores de ciudad/poblado corresponden a su comuna."
+    "attribution": "SERNATUR · Big Data de turismo interno, Nueva Serie Oficial CDR",
+    "limits": "Viajes de residentes con pernoctación por comuna. Los puntos son referencias geográficas, no ubicaciones de viajeros.",
+    "coordinates": "https://github.com/altazor-1967/Comunas-de-Chile"
   }
 }

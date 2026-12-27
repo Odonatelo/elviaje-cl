@@ -82,9 +82,9 @@ export default function SmartDestinations({ siteHref }: { siteHref: (path: strin
           <div><p className="smart-kicker">Aplicación de El Viaje</p><h2>Mapa de calor del turismo interno</h2></div>
           <a className="smart-link" href={viewer}>Abrir mapa en pantalla completa</a>
         </div>
-        <p>Compara el volumen de viajes y la estacionalidad. Elige un lugar para consultar sus cifras y planificar salidas, turnos y servicios según la demanda.</p>
+        <p>Explora las 346 comunas de Chile. Busca por nombre o región y compara el volumen de viajes y la estacionalidad. Usa los accesos a Rapa Nui, Juan Fernández y Antártica para visitar estos territorios en el mapa.</p>
         <iframe title="Mapa interactivo de viajes con pernoctación en Chile" src={viewer} />
-        <p className="smart-note">Fuente <a href="https://www.sernatur.cl/dataturismo/big-data-turismo-interno/">SERNATUR · Big Data de turismo interno</a>. Cada punto representa el valor de su comuna. Se cuentan viajes de residentes con pernoctación. Las visitas por el día y el turismo internacional quedan fuera de esta serie.</p>
+        <p className="smart-note">Fuente <a href="https://www.sernatur.cl/dataturismo/big-data-turismo-interno/">SERNATUR · Big Data de turismo interno</a>. Cada punto indica una ubicación de referencia y muestra el total de viajes a la comuna. Se cuentan viajes de residentes con pernoctación. Las visitas por el día y el turismo internacional quedan fuera de esta serie.</p>
       </section>
       <section id="recorrido" className="smart-journey">
         <div className="smart-width smart-section">

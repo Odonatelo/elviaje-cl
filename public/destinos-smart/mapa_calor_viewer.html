@@ -31,19 +31,48 @@
   dd { margin:0; color:var(--gold); font-weight:bold; }
   .grad { height:8px; border-radius:6px; background:linear-gradient(90deg,#0b3d91,#7b2ff7,#ff1e8e,#ff7a00,#ffd60a,#fff); }
   .scale { display:flex; justify-content:space-between; font-size:13px; color:#c5d6d2; }
-  .city-label { color:white; font-weight:bold; text-shadow:0 0 5px black,0 1px 4px black; white-space:nowrap; transform:translate(8px,-50%); }
-  .city-label::before { content:'● '; color:var(--gold); }
+  .map-area { position:relative; min-height:0; background:#000; }
+  #map { height:100%; }
+  .islands { display:flex; gap:8px; position:absolute; left:14px; bottom:32px; z-index:600; }
+  .islands button { width:146px; padding:0; overflow:hidden; background:#0a151c; border-color:#4b6672; }
+  .islands button:hover, .islands button:focus-visible { border-color:#00d4ff; }
+  .islands span { display:block; padding:7px 9px; font-size:13px; font-weight:700; }
+  .islands .mini-map { height:85px; pointer-events:none; }
+  .mini-map .leaflet-control-attribution { font-size:9px; }
+  .mini-map .leaflet-control-container { display:none; }
+  .leaflet-tooltip.place-label { color:white; background:#132528; border:1px solid #608081; font-size:13px; }
+  .leaflet-tooltip.place-label::before { display:none; }
+  #buscar { width:100%; padding:9px; border:1px solid #68867e; border-radius:7px; background:#0c2224; color:white; }
+  #resultados { color:#c5d6d2; font-size:13px; }
+  #region { font-size:14px; margin-top:8px; }
+  #tabla button { display:flex; justify-content:space-between; margin:5px 0; }
+  #tabla b { color:var(--gold); }
+  .places-controls { display:flex; gap:6px; }
+  .places-controls button { font-size:13px; text-align:center; }
+  .map-detail + .islands .mini-map { display:none; }
+  .map-detail + .islands button { width:auto; }
+  @media(max-width:900px) {
+    .islands { left:8px; bottom:26px; }
+    .islands button { width:127px; }
+    .islands .mini-map { height:65px; }
+    .islands span { padding:5px; font-size:12px; }
+  }
+  @media(max-width:700px) {
+    .map-area { display:grid; grid-template-rows:minmax(0,1fr) auto; }
+    .islands { position:static; padding:8px; }
+    .islands button { width:50%; }
+    .islands .mini-map { height:75px; }
+    .islands span { padding:8px; }
+  }
   .leaflet-popup-content { color:#153730; font-size:14px; }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:#fff; }
   .leaflet-control-attribution { color:#17312e; }
   .leaflet-control-attribution a { color:#175c55; }
   .leaflet-heatmap-layer { mix-blend-mode:screen; }
-  .leaflet-zoom-animated.city-label { white-space:nowrap; }
-  .map-overview .city-label { display:none; }
   .map-detail .chile-mask, .map-detail .chile-outline { display:none; }
   .leaflet-container { font-family:inherit; }
   @media(max-width:700px) {
-    body { grid-template-columns:1fr; grid-template-rows:minmax(310px,54dvh) 1fr; height:auto; }
+    body { grid-template-columns:1fr; grid-template-rows:minmax(355px,54dvh) 1fr; height:auto; }
     aside { overflow:visible; }
   }
   body.dark-osm .leaflet-tile-pane { filter:invert(1) hue-rotate(180deg) brightness(.46) contrast(1.18) saturate(.32) }
@@ -55,71 +84,53 @@
 </style>
 </head>
 <body class="dark-osm">
-<div id="map" role="region" aria-label="Mapa de turismo interno de Chile"></div>
+<div class="map-area">
+  <div id="map" role="region" aria-label="Mapa de turismo interno de Chile"></div>
+  <div class="islands" aria-label="Territorios insulares">
+    <button type="button" id="rapa"><div class="mini-map" id="mini-rapa" aria-hidden="true"></div><span>Rapa Nui · Isla de Pascua</span></button>
+    <button type="button" id="juan"><div class="mini-map" id="mini-juan" aria-hidden="true"></div><span>Juan Fernández</span></button>
+  </div>
+</div>
 <aside>
   <h1>Turismo interno de Chile</h1>
   <p id="estado" role="status">Cargando datos…</p>
+  <p>Viajes con pernoctación · Octubre de 2025 a septiembre de 2026</p>
   <label for="metrica">Capa del mapa</label>
   <select id="metrica"><option value="heat">Volumen de viajes</option><option value="gini">Estacionalidad (Gini)</option></select>
   <p id="leyendaTitulo"></p>
   <div class="grad"></div>
   <div class="scale"><span>Menor</span><span>Mayor</span></div>
-  <label for="lugar">Explorar un lugar</label>
+  <label for="buscar">Buscar comuna o región</label>
+  <input id="buscar" type="search" placeholder="Ej. Palena, Rapa Nui" autocomplete="off">
+  <label for="lugar">Comuna de destino</label>
   <select id="lugar"></select>
+  <p id="resultados" role="status"></p>
+  <p id="region"></p>
   <dl id="cifras" aria-live="polite"></dl>
-  <button id="reset" type="button">Ver Chile continental</button>
+  <div class="places-controls">
+    <button id="reset" type="button">Vista nacional</button>
+    <button id="antartica" type="button">Antártica</button>
+  </div>
   <details>
     <summary>Más opciones del mapa</summary>
     <label for="radio">Radio del calor · <span id="radioVal"></span></label>
-    <input id="radio" type="range" min="12" max="56" value="28">
+    <input id="radio" type="range" min="8" max="56" value="16">
     <label for="opacidad">Intensidad · <span id="opacidadVal"></span></label>
     <input id="opacidad" type="range" min="30" max="100" value="88">
-    <label><input id="etiquetas" type="checkbox" checked>Etiquetas de ciudades</label>
+    <label><input id="etiquetas" type="checkbox" checked>Nombres de comunas</label>
     <label><input id="osmOscuro" type="checkbox" checked>Fondo oscuro</label>
     <label><input id="capReg" type="checkbox">Capitales regionales</label>
-    <label><input id="capCom" type="checkbox">Capitales comunales con coordenadas</label>
+    <label><input id="capCom" type="checkbox" checked>Mostrar puntos comunales</label>
     <label for="archivo">Cargar GeoJSON local</label>
     <input id="archivo" type="file" accept=".geojson,.json">
     <p id="aviso" role="status"></p>
   </details>
-  <details><summary>Mayor volumen de viajes</summary><div id="tabla"></div></details>
-  <p>SERNATUR · Viajes con pernoctación por comuna. <a href="feed/latest.json">Ficha del feed</a></p>
+  <details><summary>Las 8 comunas con más viajes</summary><div id="tabla"></div></details>
+  <p>SERNATUR · <a href="feed/latest.json">Ficha del feed</a> · <a href="https://github.com/altazor-1967/Comunas-de-Chile" target="_blank" rel="noopener">Coordenadas</a></p>
   <a href="./" target="_top">Volver a Destinos SMART</a>
 </aside>
 <script>
-// [lat, lon, heat, nombre, viajes_12m, viajes_q, gini, var_interanual] · snapshot SERNATUR CDR 2026-Q3
-const PUNTOS = [
-[-18.4783,-70.3126,75.14,"Arica",339339.7,75116.9,12.7,-12.0],
-[-20.22,-70.143,81.65,"Iquique",531607.7,119754.5,11.7,-16.2],
-[-23.6509,-70.3975,88.01,"Antofagasta",823677.3,199306.9,5.4,-5.3],
-[-22.4567,-68.93,78.60,"Calama",430838.7,105661.1,4.6,-10.1],
-[-22.9094,-68.1998,66.79,"San Pedro de Atacama",190864.2,46264.8,5.8,-11.2],
-[-27.3668,-70.332,75.41,"Copiapó",345751.4,82742.1,5.1,-12.9],
-[-27.12,-70.89,75.09,"Bahía Inglesa",338231.0,46765.6,37.8,-20.1],
-[-29.9027,-71.2519,90.75,"La Serena",995307.3,173290.6,21.1,-18.2],
-[-29.9533,-71.3395,90.86,"Coquimbo",1002901.9,145687.5,30.7,-26.6],
-[-33.0472,-71.6127,90.21,"Valparaíso",958643.1,175000.6,18.2,-16.0],
-[-33.0137,-71.5518,98.97,"Viña del Mar",1753108.1,304830.2,19.4,-17.2],
-[-33.381,-71.678,90.61,"Algarrobo",985630.1,145780.4,29.5,-28.2],
-[-33.398,-71.695,90.22,"El Quisco",959290.9,123222.8,32.6,-28.1],
-[-33.47,-71.663,91.56,"El Tabo",1051763.0,135617.0,33.0,-28.5],
-[-27.1127,-109.3497,57.24,"Isla de Pascua",98839.3,28381.1,11.8,-14.4],
-[-33.4489,-70.6693,100.00,"Santiago",1882103.7,470854.8,7.7,-21.2],
-[-33.401,-70.57,90.51,"Las Condes",978677.0,240229.2,7.4,1.2],
-[-33.426,-70.61,87.86,"Providencia",815285.7,213846.9,6.4,10.8],
-[-34.388,-72.005,87.51,"Pichilemu",795676.1,103015.9,32.8,-29.3],
-[-36.8201,-73.0444,87.90,"Concepción",817584.9,178802.8,6.4,-8.3],
-[-38.7359,-72.5904,86.38,"Temuco",736144.9,167959.6,4.3,-8.1],
-[-39.28,-71.955,86.93,"Pucón",764464.8,106452.2,34.5,-26.4],
-[-39.327,-72.228,86.37,"Villarrica",735702.8,88536.6,39.5,-23.2],
-[-39.8142,-73.2459,86.13,"Valdivia",723660.6,143500.4,15.7,-2.5],
-[-41.319,-72.987,80.48,"Puerto Varas",490159.0,100471.0,15.9,-5.3],
-[-41.4693,-72.942,85.25,"Puerto Montt",680987.3,153415.6,8.5,-0.8],
-[-42.479,-73.764,70.50,"Castro",246427.4,48431.6,16.7,-8.9],
-[-45.571,-72.069,63.66,"Coyhaique",153897.2,28434.2,15.8,-12.5],
-[-53.1638,-70.9171,68.08,"Punta Arenas",208667.4,47476.4,7.2,-13.8]
-];
-
+const PUNTOS = [];
 // Contorno oficial simplificado de Chile (Natural Earth 50m, EPSG:4326, 640 vértices,
 // codificado como deltas int16 en milésimas de grado para mantener el archivo ligero)
 const CHILE = (() => {
@@ -143,7 +154,7 @@ const CHILE = (() => {
 })();
 
 const fmt = n => n == null ? "—" : Math.round(n).toLocaleString("es-CL");
-const map = L.map("map", {scrollWheelZoom:false, zoomControl:false, maxBounds:[[-60,-115],[-14,-50]], maxBoundsViscosity:0.6})
+const map = L.map("map", {scrollWheelZoom:false, zoomControl:false, zoomSnap:0.25, maxBounds:[[-82,-116],[-12,-48]], maxBoundsViscosity:0.6})
   .setView([-35.8, -71.2], 5);
 L.control.zoom({position:"topleft"}).addTo(map);
 
@@ -214,49 +225,47 @@ const CAPITALES_REGIONALES = [
   {n:"Punta Arenas", lat:-53.1638, lon:-70.9171, region:"Magallanes"}
 ];
 
-// Capitales comunales (346) desde SERNATUR CDR 2026-Q3
-const CAPITALES_COMUNALES = [].concat(
-["Santiago","Viña del Mar","El Tabo","Coquimbo","La Serena","Algarrobo","Las Condes","El Quisco","Valparaíso","Antofagasta","Concepción","Providencia","Pichilemu","Pucón","Los Angeles","Temuco","Villarrica","Valdivia","Ñuñoa","Talca","Puerto Montt","Pudahuel","Puchuncaví","Chillán","Rancagua","Panguipulli","Melipilla","Los Vilos","Iquique","Mostazal","Cartagena","Quintero","Puerto Varas","Concón","Papudo","Curicó","La Ligua","Las Cabras","San Antonio","Calama"],
-["Osorno","Linares","Zapallar","Copiapó","Quillón","Talcahuano","La Florida","Arica","Caldera","Maipú","Estación Central","Santo Domingo","Puente Alto","Ovalle","San Fernando","Constitución","Colina","Curacaví","Navidad","Casablanca","Licantén","San Bernardo","Vitacura","Olmué","Cabrero","Castro","San Pedro de la Paz","Pelluhue","Yumbel","Quilpué","Pinto","Vallenar","Parral","Punta Arenas","San Carlos","Mejillones","Paine","San Vicente","Peñalolén","Chimbarongo"],
-["Rengo","San Pedro de Atacama","Tomé","Santa Cruz","Machalí","Lago Ranco","Ancud","Vicuña","Pica","Lampa","Macul","Los Andes","San Clemente","Curacautín","Molina","La Reina","San Javier","Longaví","Villa Alemana","San Juan de la Costa","Cauquenes","Coronel","La Unión","Litueche","Puyehue","Lautaro","Angol","Salamanca","Loncoche","Vilcún","Futrono","Arauco","Sierra Gorda","Huechuraba","Los Lagos","Coihaique","Lo Barnechea","Cunco","Padre Las Casas","Natales"],
-["Hualpén","Paiguano","Quillota","Maule","Victoria","Paredones","Colbún","Canela","Llaillay","San Felipe","Quilicura","Cañete","Requínoa","Huara","San José de Maipo","Tiltil","Bulnes","Contulmo","Río Bueno","Marchihue","Río Claro","Buin","Frutillar","Laja","San Miguel","Tocopilla","Pitrufquén","Graneros","Teno","Cobquecura","Pichidegua","Recoleta","Nacimiento","Huasco","Los Muermos","Taltal","Talagante","San Esteban","Chañaral","Purranque"],
-["Pozo Almonte","Illapel","Curepto","Maullín","Limache","Retiro","Calle Larga","Hualaihué","Lonquimay","Isla de Pascua","Mulchén","Independencia","Carahue","Mariquina","Calbuco","Florida","Yungay","Chillán Viejo","La Higuera","Cerrillos","Lanco","Paillaco","Aisén","Saavedra","Diego de Almagro","Ñiquén","Penco","Sagrada Familia","Puerto Octay","Collipulli","Quellón","San Joaquín","María Elena","Monte Patria","Villa Alegre","Gorbea","El Monte","Chiguayante","Quinta Normal","El Bosque"],
-["Hijuelas","Pedro Aguirre Cerda","Freire","Calera","Santa Juana","Melipeuco","Coelemu","Malloa","Lebu","Conchalí","Pumanque","Toltén","Nogales","Tucapel","Ranquil","Isla de Maipo","Alto Hospicio","Chonchi","Fresia","La Pintana","Putaendo","Renca","Chanco","Cochamó","Santa Bárbara","Catemu","Nancagua","Coihueco","La Estrella","San Fabián","Tirúa","Yerbas Buenas","Cerro Navia","Curanilahue","Lolol","Santa María","San Rafael","Palmilla","Panquehue","Codegua"],
-["San Pedro","Traiguén","Nueva Imperial","La Cisterna","San Ignacio","Coinco","Vichuquén","Colchane","Río Negro","Combarbalá","Los Alamos","Llanquihue","Peralillo","Chépica","Dalcahue","Quilaco","Lota","Cabildo","María Pinto","Romeral","Rinconada","Río Hurtado","Padre Hurtado","Quemchi","Teodoro Schmidt","La Granja","Coltauco","Cisnes","Pemuco","Peñaflor","Río Ibáñez","Lo Prado","Calera de Tango","El Carmen","Lumaco","San Ramón","Punitaqui","San Pablo","Pencahue","Pirque"],
-["Doñihue","Los Sauces","Hualañé","Placilla","Putre","Quirihue","Purén","Chaitén","Corral","Peumo","Petorca","Antuco","Olivar","Tierra Amarilla","Ninhue","San Nicolás","Rauco","Lo Espejo","Hualqui","Empedrado","Treguaco","Camarones","Perquenco","Quinta de Tilcoco","Alhué","Ercilla","Negrete","Alto Biobío","Máfil","Chile Chico","La Cruz","Alto del Carmen","Pelarco","Renaico","Queilén","Porvenir","Andacollo","Torres del Paine","Galvarino","Cochrane"],
-["Quinchao","Curarrehue","Guaitecas","San Rosendo","Quilleco","Cholchol","Portezuelo","Freirina","Puqueldón","San Gregorio","Curaco de Vélez","Futaleufú","Camiña","Primavera","Cabo de Hornos","Laguna Blanca","Río Verde","Ollagüe","Palena","O'Higgins","General Lagos","Tortel","Lago Verde","Timaukel","Juan Fernández","Antártica"]
-);
-
-// Catálogo de coordenadas para etiquetar comunas/capitales en el mapa (WGS84, centro urbano)
-const COORDS_COMUNALES = {
-  "Arica":[-18.4783,-70.3126],"Iquique":[-20.2141,-70.1523],"Alto Hospicio":[-20.2687,-70.1049],
-  "Antofagasta":[-23.6509,-70.3975],"Calama":[-22.4567,-68.9237],"San Pedro de Atacama":[-22.9087,-68.1997],
-  "Copiapó":[-27.3668,-70.3323],"Vallenar":[-28.5762,-70.7581],"Caldera":[-27.0673,-70.8192],
-  "La Serena":[-29.9027,-71.2519],"Coquimbo":[-29.9533,-71.3436],"Ovalle":[-30.5983,-71.2003],
-  "Valparaíso":[-33.0472,-71.6127],"Viña del Mar":[-33.0153,-71.5500],"San Antonio":[-33.5933,-71.6217],
-  "Quilpué":[-33.0475,-71.4425],"Los Andes":[-32.8337,-70.5982],"San Felipe":[-32.7500,-70.7250],
-  "Isla de Pascua":[-27.1500,-109.4333],"Juan Fernández":[-33.6367,-78.8333],
-  "Santiago":[-33.4489,-70.6693],"Puente Alto":[-33.6117,-70.5758],"Maipú":[-33.5110,-70.7584],
-  "La Florida":[-33.5235,-70.5986],"Las Condes":[-33.4117,-70.5694],"Providencia":[-33.4263,-70.6150],
-  "San Bernardo":[-33.5922,-70.6996],"Melipilla":[-33.6861,-71.2167],"Talagante":[-33.6644,-70.9297],
-  "Colina":[-33.2044,-70.6758],"Buin":[-33.7320,-70.7423],
-  "Rancagua":[-34.1708,-70.7444],"San Fernando":[-34.5839,-70.9892],"Rengo":[-34.4067,-70.8667],
-  "Pichilemu":[-34.3871,-72.0034],"Santa Cruz":[-34.6400,-71.3667],
-  "Talca":[-35.4264,-71.6554],"Curicó":[-34.9854,-71.2394],"Linares":[-35.8467,-71.5931],"Cauquenes":[-35.9671,-72.3154],"Constitución":[-35.3333,-72.4167],
-  "Chillán":[-36.6063,-72.1034],"San Carlos":[-36.4247,-71.9581],"Chillán Viejo":[-36.6222,-72.1317],
-  "Concepción":[-36.8201,-73.0444],"Talcahuano":[-36.7249,-73.1169],"Los Ángeles":[-37.4697,-72.3537],
-  "Coronel":[-37.0167,-73.1333],"San Pedro de la Paz":[-36.8408,-73.1031],"Tomé":[-36.6172,-72.9500],
-  "Temuco":[-38.7359,-72.5904],"Angol":[-37.7988,-72.7086],"Villarrica":[-39.2786,-72.2274],
-  "Pucón":[-39.2767,-71.9744],"Victoria":[-38.2329,-72.3329],
-  "Valdivia":[-39.8142,-73.2459],"La Unión":[-40.2931,-73.0817],"Panguipulli":[-39.6436,-72.3328],
-  "Puerto Montt":[-41.4693,-72.9424],"Osorno":[-40.5739,-73.1336],"Castro":[-42.4824,-73.7643],
-  "Ancud":[-41.8682,-73.8287],"Puerto Varas":[-41.3195,-72.9854],
-  "Coyhaique":[-45.5712,-72.0685],"Puerto Aysén":[-45.4063,-72.6977],"Cochrane":[-47.2542,-72.5750],"Chile Chico":[-46.5403,-71.7292],
-  "Punta Arenas":[-53.1638,-70.9171],"Puerto Natales":[-51.7296,-72.5062],"Porvenir":[-53.2958,-70.3667],"Puerto Williams":[-54.9333,-67.6167],
-  "El Quisco":[-33.3986,-71.6928],"El Tabo":[-33.4558,-71.6669],"Algarrobo":[-33.3697,-71.6686],"Cartagena":[-33.5542,-71.6072],
-  "La Ligua":[-32.4498,-71.2317],"Vicuña":[-30.0340,-70.7081],"Pichidangui":[-32.1380,-71.5300]
+const select = document.getElementById('lugar');
+const search = document.getElementById('buscar');
+const normalize = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const byName = (a,b) => a[3].localeCompare(b[3], 'es');
+const islands = [
+  ['rapa', '05201', 'Hanga Roa'],
+  ['juan', '05104', 'San Juan Bautista'],
+  ['antartica', '12202', 'Antártica'],
+];
+const miniMaps = new Map();
+function focusTerritory(id, cut, caption) {
+  const point = PUNTOS.find(p => p[8] === cut);
+  const button = document.getElementById(id);
+  button.disabled = !point;
+  if (!point) return;
+  button.onclick = () => showPlace(point, true);
+  if (id === 'antartica' || miniMaps.has(id)) return;
+  const mini = L.map('mini-' + id, {
+    zoomControl:false, attributionControl:false, dragging:false,
+    scrollWheelZoom:false, doubleClickZoom:false, keyboard:false, touchZoom:false
+  }).setView(point.slice(0,2), id === 'rapa' ? 9 : 10);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mini);
+  L.circleMarker(point.slice(0,2), {radius:5, color:'#fff', weight:1, fillColor:'#ff1e8e', fillOpacity:1})
+    .bindTooltip(caption, {permanent:true, direction:'top', className:'place-label'}).addTo(mini);
+  miniMaps.set(id,mini);
+}
+function filterPlaces() {
+  const query = normalize(search.value);
+  const matches = PUNTOS.filter(p => normalize((p[8] === '05201' ? 'Rapa Nui ' : '') + p[3] + ' ' + p[9] + ' ' + p[8]).includes(query)).sort(byName);
+  select.replaceChildren(...matches.map(p => new Option(p[3], String(PUNTOS.indexOf(p)))));
+  select.disabled = !matches.length;
+  document.getElementById('resultados').textContent = query ? matches.length + (matches.length === 1 ? ' coincidencia' : ' coincidencias') : '';
+  if (matches.length === 1 && query) showPlace(matches[0],true);
+  else if (matches.includes(selected)) select.value = String(PUNTOS.indexOf(selected));
+  else select.selectedIndex = -1;
+}
+search.oninput = filterPlaces;
+search.onkeydown = event => {
+  if (event.key === 'Enter' && select.options.length) showPlace(PUNTOS[Number(select.options[0].value)],true);
 };
-
+let selected;
 function dibujar() {
   const metrica = document.getElementById("metrica").value;
   const radio = +document.getElementById("radio").value;
@@ -264,46 +273,53 @@ function dibujar() {
   document.getElementById("radioVal").textContent = radio + " px";
   document.getElementById("opacidadVal").textContent = Math.round(op * 100) + " %";
   document.getElementById("leyendaTitulo").textContent = metrica === "gini"
-    ? "Estacionalidad mensual · Gini 0–100" : "Intensidad de viajes · Heat 0–100";
+    ? "Estacionalidad mensual · Gini 0–100" : "Intensidad de viajes · Escala logarítmica 0–100";
 
+  if (!PUNTOS.length) return;
   const idx = metrica === "gini" ? 6 : 2;
   const vals = PUNTOS.map(p => p[idx]).filter(v => v != null);
   const lo = Math.min(...vals), hi = Math.max(...vals);
   const pesos = PUNTOS.map(p => [p[0], p[1], 0.14 + 0.86 * ((p[idx] - lo) / Math.max(1e-6, hi - lo))]);
 
   [haloLayer, heatLayer].forEach(l => { if (l) map.removeLayer(l); });
-  haloLayer = L.heatLayer(pesos, {radius:radio * 2.1, blur:42, maxZoom:8, max:1,
-    minOpacity:0.18, gradient:HALO}).addTo(map);
-  heatLayer = L.heatLayer(pesos, {radius:radio, blur:18, maxZoom:8, max:1,
-    minOpacity:0.32, gradient:PLASMA}).addTo(map);
+  haloLayer = L.heatLayer(pesos, {radius:radio * 1.6, blur:22, maxZoom:8, max:2,
+    minOpacity:0.1, gradient:HALO}).addTo(map);
+  heatLayer = L.heatLayer(pesos, {radius:radio, blur:12, maxZoom:8, max:1,
+    minOpacity:0.12, gradient:PLASMA}).addTo(map);
   if (haloLayer._canvas) haloLayer._canvas.style.opacity = (op * 0.42).toFixed(2);
   if (heatLayer._canvas) heatLayer._canvas.style.opacity = op.toFixed(2);
 
 
   const places = [...PUNTOS].sort((a,b) => b[4] - a[4]);
-  const top = new Set(places.slice(0,10));
   labels.clearLayers();
   for (const p of PUNTOS) {
-    const marker = L.circleMarker([p[0],p[1]], {radius:5, color:'#fff', weight:1, fillColor:'#f5c96a', fillOpacity:1});
+    const marker = L.circleMarker(p.slice(0,2), {
+      radius:map.getZoom() < 7 ? 2 : 5, color:'#fff', weight:1, fillColor:'#f5c96a', fillOpacity:1
+    });
     marker.addTo(labels).on('click', () => showPlace(p, false));
-    if (document.getElementById('etiquetas').checked && top.has(p)) {
-      const label = document.createElement('div');
-      label.className = 'city-label';
-      label.textContent = p[3];
-      L.marker([p[0],p[1]], {icon:L.divIcon({className:'', html:label})})
-        .on('click', () => showPlace(p, false)).addTo(labels);
+    if (document.getElementById('etiquetas').checked) {
+      const name = document.createElement('span');
+      name.textContent = p[3];
+      marker.bindTooltip(name, {direction:'top',className:'place-label'});
     }
   }
   document.getElementById('tabla').replaceChildren(...places.slice(0,8).map(p => {
     const button = document.createElement('button');
-    button.textContent = p[3] + ' · ' + fmt(p[4]);
+    const count = document.createElement('b');
+    count.textContent = fmt(p[4]);
+    button.append(p[3], count);
     button.onclick = () => showPlace(p, true);
     return button;
   }));
 }
-const select = document.getElementById('lugar');
 function showPlace(p, zoom) {
+  selected = p;
+  if (!Array.from(select.options).some(o => o.value === String(PUNTOS.indexOf(p)))) {
+    search.value = '';
+    filterPlaces();
+  }
   select.value = String(PUNTOS.indexOf(p));
+  document.getElementById('region').textContent = p[9] + (p[8] ? ' · CUT ' + p[8] : '');
   const values = [
     ['Viajes en 12 meses', fmt(p[4])],
     ['Viajes del trimestre', fmt(p[5])],
@@ -320,14 +336,16 @@ function showPlace(p, zoom) {
     return row;
   });
   document.getElementById('cifras').replaceChildren(...rows);
-  if (zoom) map.setView([p[0],p[1]], 9);
+  if (zoom) map.setView(p.slice(0,2), p[8] === '12202' ? 4 : 9, {animate:false});
   const title = document.createElement('strong');
   title.textContent = p[3] + ' · ' + fmt(p[4]) + ' viajes en 12 meses';
   L.popup().setLatLng([p[0],p[1]]).setContent(title).openOn(map);
 }
 function refresh() {
-  const names = PUNTOS.map((p,i) => new Option(p[3], String(i)));
-  select.replaceChildren(...names.sort((a,b) => a.text.localeCompare(b.text, 'es')));
+  search.value = '';
+  selected = undefined;
+  filterPlaces();
+  islands.forEach(args => focusTerritory(...args));
   dibujar();
   showPlace(PUNTOS.find(p => p[3] === 'Valdivia') || PUNTOS[0], false);
   map.closePopup();
@@ -335,7 +353,7 @@ function refresh() {
 select.onchange = () => showPlace(PUNTOS[Number(select.value)], true);
 document.getElementById('reset').onclick = () => {
   map.closePopup();
-  map.fitBounds([[-55,-74],[-18,-67]], {padding:[15,15]});
+  map.fitBounds([[-56,-76],[-17,-66]], {padding:[18,18], animate:false});
 };
 function loadGeo(data, stamp) {
   if (data.type !== 'FeatureCollection' || !data.features.length) throw new Error('GeoJSON');
@@ -344,10 +362,12 @@ function loadGeo(data, stamp) {
     if (geometry.type !== 'Point' || typeof p.nombre !== 'string' ||
         ![lat,lon,p.heat,p.gini,p.viajes_12m,p.viajes_trimestre].every(Number.isFinite) ||
         Math.abs(lat)>90 || Math.abs(lon)>180) throw new Error('Punto inválido');
-    return [lat,lon,p.heat,p.nombre,p.viajes_12m,p.viajes_trimestre,p.gini,p.variacion_interanual];
+    return [lat,lon,p.heat,p.nombre,p.viajes_12m,p.viajes_trimestre,p.gini,p.variacion_interanual,String(p.cut || ''),p.region || ''];
+
   });
+  if (points.length === 346 && new Set(points.map(p => p[8])).size !== 346) throw new Error('CUT');
   PUNTOS.splice(0,PUNTOS.length,...points);
-  document.getElementById('estado').textContent = stamp + ' · ' + points.length + ' lugares';
+  document.getElementById('estado').textContent = stamp + ' · ' + points.length + ' comunas';
   refresh();
 }
 async function cargarFeed() {
@@ -360,10 +380,12 @@ async function cargarFeed() {
     if (!geo.ok) throw new Error('GeoJSON');
     const data = await geo.json();
     if (!document.getElementById('archivo').files.length) {
+      if (data.features.length !== manifest.coverage.comunas) throw new Error('Cobertura');
       loadGeo(data, version + ' · ' + manifest.status + ' · Corte ' + manifest.period.rolling_12m_end);
+      document.getElementById('reset').click();
     }
   } catch {
-    document.getElementById('estado').textContent = 'Copia integrada · 2026-Q3 · preliminar';
+    document.getElementById('estado').textContent = 'No se pudo cargar el feed. Volver a cargar la página o seleccionar un GeoJSON local.';
   }
 }
 document.getElementById('archivo').onchange = async event => {
@@ -382,7 +404,7 @@ document.getElementById('archivo').onchange = async event => {
 document.getElementById("osmOscuro").addEventListener("change", e =>
   document.body.classList.toggle("dark-osm", e.target.checked));
 const capRegLayer = L.layerGroup();
-const capComLayer = L.layerGroup();
+
 function renderCapitales() {
   capRegLayer.clearLayers();
   CAPITALES_REGIONALES.forEach(c => {
@@ -392,30 +414,20 @@ function renderCapitales() {
       .addTo(capRegLayer);
   });
 }
-function renderComunas() {
-  CAPITALES_COMUNALES.forEach(nombre => {
-    const co = COORDS_COMUNALES[nombre];
-    if (!co) return;
-    const icon = L.divIcon({className:"", html:`<div style="transform:translate(4px,-50%);color:#d7e3f3;font-size:9px;white-space:nowrap;text-shadow:0 0 6px #000,0 1px 2px #000">${nombre}</div>`});
-    L.marker([co[0], co[1]], {icon, interactive:true})
-      .bindPopup(`<strong>${nombre}</strong><br><span style="color:#96a3b8">Capital comunal</span>`)
-      .addTo(capComLayer);
-  });
-}
-
 function updateDisplay() {
   const container = map.getContainer();
-  container.classList.toggle('map-overview', map.getZoom() < 8);
-  container.classList.toggle('map-detail', map.getZoom() >= 7);
+
+  container.classList.toggle('map-detail', map.getZoom() >= 7 || map.getCenter().lat < -60);
+  labels.eachLayer(marker => marker.setRadius(map.getZoom() < 7 ? 2 : 5));
+  miniMaps.forEach(mini => mini.invalidateSize({pan:false}));
 }
-map.on('zoomend', updateDisplay);
+map.on('moveend', updateDisplay);
 updateDisplay();
 renderCapitales();
-renderComunas();
-for (const [id, layer] of [['capReg',capRegLayer],['capCom',capComLayer]]) {
+
+for (const [id, layer] of [['capReg',capRegLayer],['capCom',labels]]) {
   document.getElementById(id).onchange = event => event.target.checked ? layer.addTo(map) : map.removeLayer(layer);
 }
-refresh();
 cargarFeed();
 </script>
 </body>
