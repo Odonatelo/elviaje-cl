@@ -1,5 +1,6 @@
 import { ArrowRight, BarChart3, Building2, Check, Compass, ExternalLink, Footprints, Grape, Landmark, Layers3, Leaf, MapPin, MapPinned, MessageCircle, Search, Sparkles, TreePine, UtensilsCrossed, UsersRound } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
+import SmartDestinations from './SmartDestinations';
 
 const siteBase = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const siteHref = (path: string) => siteBase + path;
@@ -186,7 +187,7 @@ function WelcomeIntro() {
     <header className="welcome-intro__header">
       <a className="welcome-intro__wordmark" href={siteHref('/consultoria')} aria-label="Entrar a El Viaje">
         <span className="welcome-intro__wordmark-dot" />
-        <span>el viaje</span>
+        <span>el viaje<small>consultoría patrimonial en turismo</small></span>
       </a>
       <a className="welcome-intro__skip" href={siteHref('/consultoria')}>Saltar introducción <ArrowRight aria-hidden="true" size={15} /></a>
     </header>
@@ -199,6 +200,7 @@ function WelcomeIntro() {
         <a className="welcome-intro__cta" href={siteHref('/consultoria')}>Comenzar el viaje <ArrowRight aria-hidden="true" size={18} /></a>
         <a className="welcome-intro__text-link" href={siteHref('/consultoria#metodo')}>Conocer la consultoría</a>
         <a className="welcome-intro__text-link" href={siteHref('/visitantes')}>El pulso de visitantes</a>
+        <a className="welcome-intro__text-link" href={siteHref('/destinos-smart/')}>Destinos SMART</a>
       </div>
     </section>
 
@@ -231,15 +233,17 @@ export default function App() {
   if (pagePath === '/') return <WelcomeIntro />;
   if (pagePath === '/visitantes') return <VisitorInsightsPage />;
   if (pagePath === '/comunidad') return <CommunityPage />;
+  if (pagePath === '/destinos-smart') return <SmartDestinations siteHref={siteHref} />;
   return <div className="min-h-screen bg-[#f7f4ed] text-[#18251e] selection:bg-[#d77b42] selection:text-white">
     <header className="sticky top-0 z-50 border-b border-[#e6e0d4] bg-[#f7f4ed]/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-        <a href="#inicio" className="group flex items-center gap-3" aria-label="El Viaje, inicio"><img src={siteHref('/consultoria-logo.png')} alt="El Viaje" className="h-12 w-12 rounded-xl object-cover shadow-sm transition-transform group-hover:rotate-3" /><div className="leading-none"><span className="block font-['Outfit'] text-lg font-extrabold tracking-tight">El Viaje</span><span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#6e766d]">Consultoría patrimonial</span></div></a>
-        <nav className="hidden items-center gap-7 text-sm font-semibold text-[#4c5b50] md:flex"><a className="transition hover:text-[#a7502f]" href="#metodo">Método</a><a className="transition hover:text-[#a7502f]" href="#entregables">Entregables</a><a className="transition hover:text-[#a7502f]" href="#para-quien">Para quién</a><a className="transition hover:text-[#a7502f]" href={siteHref('/comunidad')}>Comunidad</a></nav>
+        <a href="#inicio" className="group flex items-center gap-3" aria-label="El Viaje, inicio"><img src={siteHref('/consultoria-logo.png')} alt="El Viaje" className="h-12 w-12 rounded-xl object-cover shadow-sm transition-transform group-hover:rotate-3" /><div className="leading-none"><span className="block font-['Outfit'] text-lg font-extrabold tracking-tight">El Viaje</span><span className="mt-1 block text-xs font-semibold text-[#526057]">consultoría patrimonial en turismo</span></div></a>
+        <nav className="hidden items-center gap-5 text-sm font-semibold text-[#4c5b50] lg:flex"><a className="transition hover:text-[#a7502f]" href="#metodo">Método</a><a className="transition hover:text-[#a7502f]" href="#entregables">Entregables</a><a className="transition hover:text-[#a7502f]" href="#para-quien">Para quién</a><a className="transition hover:text-[#a7502f]" href={siteHref('/destinos-smart/')}>Destinos SMART</a><a className="transition hover:text-[#a7502f]" href={siteHref('/comunidad')}>Comunidad</a></nav>
         <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#18382e] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#24503f] sm:px-5 sm:text-sm"><MessageCircle className="h-4 w-4 text-[#f5c96a]" />Conversemos</a>
       </div>
     </header>
     <main id="inicio">
+      <a className="block bg-[#ede9dc] px-5 py-3 text-center text-sm font-bold text-[#18382e] lg:hidden" href={siteHref('/destinos-smart/')}>Gestión de destinos inteligentes</a>
       <section className="relative isolate overflow-hidden bg-[#18382e] text-white"><div className="absolute inset-0 -z-20 bg-[url('/hero-bg.jpg')] bg-cover bg-center opacity-30" /><div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102d25] via-[#18382e]/95 to-[#18382e]/65" /><div className="absolute -right-24 top-12 -z-10 h-80 w-80 rounded-full border border-[#f5c96a]/20" /><div className="absolute -right-8 top-28 -z-10 h-56 w-56 rounded-full border border-[#f5c96a]/20" />
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:py-28"><div className="max-w-3xl"><p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#f5c96a]"><span className="h-px w-8 bg-[#f5c96a]" />Interpretación del patrimonio</p><h1 className="font-['Outfit'] text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">Porque tu lugar es una <span className="text-[#f5c96a]">experiencia</span></h1><p className="mt-7 max-w-xl text-lg leading-relaxed text-[#d6e0da] sm:text-xl">Convertimos patrimonio, paisaje y memoria en experiencias que <a href={siteHref('/visitantes')} className="font-extrabold text-[#f5c96a] underline decoration-[#f5c96a]/60 underline-offset-4 transition hover:text-[#ffe09a]">los visitantes</a> comprenden, recuerdan y quieren cuidar.</p><div className="mt-9 flex flex-wrap gap-3"><a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f5c96a] px-6 py-3.5 text-sm font-extrabold text-[#18382e] transition hover:-translate-y-0.5 hover:bg-[#ffe09a]">Solicitar una conversación <ArrowRight className="h-4 w-4" /></a><a href="#metodo" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10">Conocer el método</a></div><p className="mt-5 text-xs text-[#b6c7bb]">Sin formularios eternos. Partimos con una conversación de 20 minutos.</p><ConsultationMusic /></div>
           <aside className="self-end rounded-3xl border border-white/15 bg-[#112d25]/80 p-6 shadow-2xl backdrop-blur-sm lg:p-7"><p className="text-xs font-bold uppercase tracking-[0.17em] text-[#f5c96a]">Una pregunta guía</p><blockquote className="mt-4 font-['Outfit'] text-2xl font-semibold leading-snug">“¿Qué queremos que una persona descubra, sienta y haga después de estar aquí?”</blockquote><div className="mt-7 border-t border-white/15 pt-5 text-sm leading-relaxed text-[#c9d7ce]">Esa respuesta orienta cada decisión: desde el relato hasta los soportes que lo hacen visible.</div></aside></div>
