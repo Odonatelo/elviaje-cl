@@ -387,7 +387,13 @@ function render() {
     }
     text.append(link);
     detail.append(element('p',profile.perfil), text);
-    row.append(element('h3',profile.nombre),detail);
+    row.dataset.id = profile.id;
+    const heading = element('h3', profile.nombre);
+    const portrait = document.createElement('span');
+    portrait.className = 'profiles-art';
+    portrait.setAttribute('aria-hidden', 'true');
+    heading.prepend(portrait);
+    row.append(heading, detail);
     return row;
   }));
 }

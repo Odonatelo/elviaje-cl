@@ -57,7 +57,16 @@
 .profiles-choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; }
 .profiles-choices button { cursor: pointer; background: white; border-radius: .8rem; overflow: hidden; text-align: left; display: flex; flex-direction: column; }
 .profiles-choices button[aria-pressed=true] { box-shadow: 0 0 0 3px #28604a; background: #18382e; color: white; }
-.profiles-art { width: 100%; aspect-ratio: 3/5; background-size: 500% 100%; background-repeat: no-repeat; }
+/* Los márgenes entre viñetas son irregulares en la lámina original. */
+.profiles-art {
+  width: 100%;
+  aspect-ratio: 3/5;
+  background: url('../perfiles-chile.webp') no-repeat 0 center / 512% 100%;
+}
+[data-id="A2"] .profiles-art { background-position: 24.1% center; }
+[data-id="A3"] .profiles-art { background-position: 50% center; }
+[data-id="A4"] .profiles-art { background-position: 75.9% center; }
+[data-id="A5"] .profiles-art { background-position: 100% center; }
 .profiles-name { display: flex; align-items: center; justify-content: space-between; gap: .3rem; padding: .8rem; font-weight: 750; font-size: .96rem; }
 .profiles-name svg { flex-shrink: 0; color: #f5c96a; }
 .profiles-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.75rem; }
@@ -104,7 +113,8 @@ button:focus-visible,a:focus-visible { outline: 3px solid #d37838; outline-offse
 .smart .smart-note { color:#4c5b50; font-size:.92rem; }
 .profiles-name { width:100%; }
 .profiles-choices button[aria-pressed=true] .profiles-name::after { content:'✓'; color:var(--gold); }
-.profiles-art { background-image:url('../perfiles-chile.webp'); }
+.profiles-evidence h3 { display: flex; align-items: center; gap: .85rem; }
+.profiles-evidence .profiles-art { flex: 0 0 4.5rem; border-radius: .5rem; }
 .profiles-choices button { padding:0; }
 .profiles-choices button:hover { outline:2px solid #b65c35; }
 .profiles-map .smart-section { padding-top:3rem; }
