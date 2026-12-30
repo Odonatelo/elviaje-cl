@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfiles de turistas que visitan Chile · El Viaje</title>
+    <meta name="description" content="Explora cinco perfiles de viajeros, sus motivaciones y las metas del turismo sostenible en Chile." />
+    <meta property="og:title" content="Perfiles de turistas que visitan Chile · El Viaje" />
+    <meta property="og:description" content="Explora cinco perfiles de viajeros, sus motivaciones y las metas del turismo sostenible en Chile." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit for Chilean adventure & heritage typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta property="og:image" content="https://www.elviaje.cl/perfiles-chile.webp">
+<link rel="stylesheet" href="./profiles.css">
+</head>
+<body class="smart profiles">
+    <header class="smart-nav smart-width">
+      <a class="smart-brand" href="/">
+        <img src="/consultoria-logo.png" width="44" height="44" alt="" />
+        <span>El Viaje<small>consultoría patrimonial en turismo</small></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="/visitantes/">Visitantes</a>
+        <a href="/destinos-smart/">Destinos SMART</a>
+        <a href="#datos">Datos y fuentes</a>
+        <a href="#metas">Objetivos SMART</a>
+      </nav>
+    </header>
+    <main>
+      <section class="smart-width profiles-intro">
+        <p class="smart-kicker">Turismo receptivo · Chile</p>
+        <h1>¿Qué tipo de viajero eres en Chile?</h1>
+        <p>Elige uno o más perfiles para explorar qué motiva a quienes visitan Chile y qué dificultades encuentran en el camino.</p>
+        <div class="profiles-choices" role="group" aria-label="Arquetipos de viajeros">
+          <button aria-pressed="true" data-id="A1"><span class="profiles-art"></span><span class="profiles-name">Explorador de Naturaleza Épica</span></button>
+          <button aria-pressed="false" data-id="A2"><span class="profiles-art" style="background-position:25% center"></span><span class="profiles-name">Cultural-Gastronómico Urbano</span></button>
+          <button aria-pressed="false" data-id="A3"><span class="profiles-art" style="background-position:50% center"></span><span class="profiles-name">Nieve y Familia Activa</span></button>
+          <button aria-pressed="false" data-id="A4"><span class="profiles-art" style="background-position:75% center"></span><span class="profiles-name">Descanso y Bienestar Escénico</span></button>
+          <button aria-pressed="false" data-id="A5"><span class="profiles-art" style="background-position:100% center"></span><span class="profiles-name">Escapador Regional Conectado</span></button>
+        </div>
+        <div class="profiles-tools">
+          <button id="clear">Limpiar selección</button>
+          <button id="example">Ver combinación de ejemplo</button>
+          <a class="smart-link" href="#empatia">Ver mapa de empatía</a>
+        </div>
+      </section>
+      <section id="empatia" class="profiles-map">
+        <div class="smart-width smart-section">
+          <p class="smart-kicker">Mapa de empatía</p>
+          <div aria-live="polite"><h2 id="title"></h2><p id="description"></p></div>
+          <div id="details">
+            <div class="profiles-grid"></div>
+            <p><strong>Mercados de referencia</strong> · <span id="markets"></span></p>
+            <div id="evidence"></div>
+          </div>
+          <p class="smart-note">Los arquetipos son hipótesis de diseño para orientar experiencias turísticas. Una persona puede combinar varias motivaciones. Las cifras corresponden a mercados o estudios específicos.</p>
+        </div>
+      </section>
+      <section class="smart-width smart-section" id="datos">
+        <p class="smart-kicker">Datos de turismo receptivo</p>
+        <h2>¿De dónde vienen los visitantes?</h2>
+        <div class="profiles-stats">
+          <p><strong>6.004.567</strong>Llegadas en 2025 · +14,6 % frente a 2024</p>
+          <p><strong>3.308.873</strong>Llegadas de enero a agosto de 2026 · −19,1 % interanual</p>
+          <p><strong>10,4 noches</strong>Estadía media en el último trimestre de 2024 · US$ 586 por viaje</p>
+        </div>
+        <table>
+          <caption>Principales mercados de origen en 2025</caption>
+          <thead><tr><th>País</th><th>Llegadas</th><th>Var. vs. 2024</th><th>Participación</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="smart-note">Las llegadas son registros de ingreso al país. Una persona puede generar más de un registro.</p>
+        <h3>Fuentes del estudio</h3>
+        <p>Las cifras de llegadas provienen de registros de la PDI procesados por SERNATUR y la Subsecretaría de Turismo. Los informes de mercado y la encuesta de nieve orientan los perfiles.</p>
+        <ul class="profiles-sources">
+          <li><a href="https://www.sernatur.cl/chile-supera-los-6-millones-de-turistas-extranjeros-en-2025-la-mejor-cifra-desde-2017-y-el-mayor-registro-pospandemia/">SERNATUR · Llegadas de 2025</a></li>
+          <li><a href="https://www.subturismo.gob.cl/estadisticas-y-estudios/estadisticas-de-la-demanda/turismo-receptivo/llegadas-de-turistas-extranjeros-al-pais/">Subsecretaría de Turismo · Serie de llegadas</a></li>
+          <li><a href="https://www.subturismo.gob.cl/wp-content/uploads/2026/11/barometro-de-turismo-octubre-2026.pdf">Barómetro de Turismo · Llegadas de enero a agosto de 2026</a></li>
+          <li><a href="https://www.subturismo.gob.cl/estadisticas/">Subsecretaría de Turismo · Estadía y gasto</a></li>
+          <li><a href="https://www.sernatur.cl/wp-content/uploads/2026/05/ESPANA-Chile-Travel-Market-Report-2026.pdf">SERNATUR · Mercado español</a></li>
+          <li><a href="https://www.sernatur.cl/wp-content/uploads/2025/10/EE.UU-Chile-Travel-Market-Report-2025.pdf">SERNATUR · Mercado estadounidense</a></li>
+          <li><a href="https://fedetur.cl/estudio-duoc-uc-fedetur-aceski-confirma-liderazgo-de-turistas-brasilenos-y-argentinos-en-temporada-de-nieve/">Duoc UC, FEDETUR y Aceski · Turismo de nieve 2025</a></li>
+        </ul>
+        <p class="smart-note">El estudio también consulta al Banco Central para las divisas por viajes, al INE para alojamiento, al SII para actividad empresarial y a la JAC para conectividad aérea.</p>
+      </section>
+    <section id="metas">
+        <div class="smart-width smart-section">
+          <p class="smart-kicker">Gestión y seguimiento · Chile 2035</p>
+          <h2>Objetivos SMART propuestos</h2>
+          <p>Estas cuatro propuestas traducen los objetivos estratégicos del turismo chileno en metas de seguimiento. Usan 2022 como año base. El documento oficial conserva su carácter rector.</p>
+          <article>
+            <h3>Competitividad</h3>
+            <p>Alcanzar en 2035 un crecimiento del 50 % en el índice compuesto de cantidad del turismo y sumar US$ 13.000 millones en ingresos turísticos. La coordinación entre el sector público, las empresas y las regiones permite seguir el avance de ambas metas.</p>
+            <p class="smart-note">Metas 1 y 3 · Llegadas internacionales y viajes internos con pernoctación.</p>
+          </article>
+          <article>
+            <h3>Bienestar y acceso</h3>
+            <p>Lograr que el 25,2 % de las comunas o destinos participe en los tres programas sociales de turismo interno para 2035. Aumentar la población beneficiada en un 31,3 % respecto de 2022, según la meta por tramo de la página 96.</p>
+            <p class="smart-note">Metas 4 y 5 · La ficha resumen de la página 97 indica un aumento del 40,3 % en la participación de la población beneficiada. Se mantienen ambas cifras para distinguir las dos referencias.</p>
+          </article>
+          <article>
+            <h3>Empleo e inclusión</h3>
+            <p>Sumar 320.000 personas ocupadas en las actividades características del turismo para 2035, con hitos de 90.000 en 2026 y 210.000 en 2030. El seguimiento incorpora inclusión, equidad de género y formalización.</p>
+            <p class="smart-note">Meta 2 · Personas ocupadas adicionales respecto de 2022.</p>
+          </article>
+          <article>
+            <h3>Sostenibilidad y áreas protegidas</h3>
+            <p>Implementar en 2035 un sistema nacional de pago por servicios ecosistémicos en parques nacionales abiertos al turismo y un indicador ampliado de valorización del capital natural en áreas protegidas.</p>
+            <p class="smart-note">Meta 6 · Estudios de factibilidad en 2026 y piloto en 2030. La implementación depende de la validación de las etapas previas.</p>
+          </article>
+          <a href="https://www.subturismo.gob.cl/wp-content/uploads/2025/01/notable-ents-2035-entregable-290926-digita-alta-compressed.pdf#page=96">Estrategia Nacional de Turismo Sostenible 2035 · Páginas 94 a 98</a>
+        </div>
+      </section>
+    </main>
+    <footer><div class="smart-width">
+      <h2>¿Cómo recibe tu destino a estos viajeros?</h2>
+      <p>Usa el mapa de empatía para decidir qué información necesita cada visitante antes de reservar y durante el recorrido.</p>
+      <a class="smart-button" href="/destinos-smart/#recorrido">Explorar el mapa de la experiencia</a>
+    </div></footer>
+  
+<script src="./profiles.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-export const visitorData = {
+const visitorData = {
   "paises": [
     {
       "pais": "Argentina",
@@ -326,3 +326,85 @@ export const visitorData = {
     }
   ]
 };
+
+const questions = [
+  ['piensa', '¿Qué piensa y siente?'],
+  ['ve', '¿Qué ve?'],
+  ['oye', '¿Qué oye?'],
+  ['dice', '¿Qué dice y hace?'],
+  ['dolores', '¿Qué le dificulta el viaje?'],
+  ['ganancias', '¿Qué espera encontrar?'],
+];
+const sources = {
+  arrivals: 'https://www.sernatur.cl/chile-supera-los-6-millones-de-turistas-extranjeros-en-2025-la-mejor-cifra-desde-2017-y-el-mayor-registro-pospandemia/',
+  series: 'https://www.subturismo.gob.cl/estadisticas-y-estudios/estadisticas-de-la-demanda/turismo-receptivo/llegadas-de-turistas-extranjeros-al-pais/',
+  us: 'https://www.sernatur.cl/wp-content/uploads/2025/10/EE.UU-Chile-Travel-Market-Report-2025.pdf',
+  spain: 'https://www.sernatur.cl/wp-content/uploads/2026/05/ESPANA-Chile-Travel-Market-Report-2026.pdf',
+  snow: 'https://fedetur.cl/estudio-duoc-uc-fedetur-aceski-confirma-liderazgo-de-turistas-brasilenos-y-argentinos-en-temporada-de-nieve/',
+};
+const evidence = [sources.us, sources.spain, sources.snow, sources.us, sources.series];
+const { arquetipos, combos, paises } = visitorData;
+
+
+const buttons = [...document.querySelectorAll('[data-id]')];
+const get = id => document.getElementById(id);
+const selected = new Set(['A1']);
+function element(name, text) {
+  const node = document.createElement(name);
+  node.textContent = text;
+  return node;
+}
+function render() {
+  const profiles = arquetipos.filter(item => selected.has(item.id));
+  const match = combos.find(combo => combo.ids.length === selected.size && combo.ids.every(id => selected.has(id)));
+  buttons.forEach(button => button.setAttribute('aria-pressed', selected.has(button.dataset.id)));
+  get('clear').disabled = !selected.size;
+  get('details').hidden = !selected.size;
+  get('title').textContent = match?.nombre ?? (profiles.length === 1 ? profiles[0].nombre : profiles.length ? 'Perfil combinado' : 'Elige un perfil para comenzar');
+  get('description').textContent = match?.texto ?? profiles.map(item => item.desc).join(' ');
+  if (!profiles.length) return;
+  const sections = questions.map(([key, label]) => {
+    const article = document.createElement('article');
+    const list = document.createElement('ul');
+    const items = [...new Set(profiles.flatMap(profile => profile.emp[key]))].slice(0,6);
+    list.append(...items.map(item => element('li', item)));
+    article.append(element('h3', label), list);
+    return article;
+  });
+  document.querySelector('.profiles-grid').replaceChildren(...sections);
+  get('markets').textContent = [...new Set(profiles.flatMap(profile => profile.mercados))].join(', ') + '.';
+  get('evidence').replaceChildren(...profiles.map(profile => {
+    const row = document.createElement('div');
+    row.className = 'profiles-evidence';
+    const detail = document.createElement('div');
+    const text = element('p', profile.dato + ' ');
+    const link = element('a', profile.id === 'A1' ? 'Estados Unidos' : 'Consultar fuente');
+    link.href = evidence[arquetipos.indexOf(profile)];
+    if (profile.id === 'A1') {
+      const spain = element('a', 'España');
+      spain.href = sources.spain;
+      text.append(spain);
+    }
+    text.append(link);
+    detail.append(element('p',profile.perfil), text);
+    row.append(element('h3',profile.nombre),detail);
+    return row;
+  }));
+}
+buttons.forEach(button => button.addEventListener('click', () => {
+  const id = button.dataset.id;
+  if (selected.has(id)) selected.delete(id);
+  else selected.add(id);
+  render();
+}));
+get('clear').onclick = () => { selected.clear(); render(); };
+get('example').onclick = () => { selected.clear(); selected.add('A1'); selected.add('A2'); render(); };
+for (const item of paises) {
+  const row = document.createElement('tr');
+  const country = element('th', item.pais);
+  country.scope = 'row';
+  row.append(country, element('td',item.llegadas.toLocaleString('es-CL')), element('td',item.var), element('td',item.part));
+  document.querySelector('tbody').append(row);
+}
+render();
+

@@ -45,7 +45,6 @@ export default function SmartDestinations({ siteHref }: { siteHref: (path: strin
       <nav aria-label="Navegación principal">
         <a href={siteHref('/consultoria/')}>Consultoría</a>
         <a href={siteHref('/tourmaps/')}>Tourmaps</a>
-        <a href={siteHref('/perfiles/')}>Perfiles</a>
         <a href="#mapa">Mapa de calor</a>
         <a href="#recorrido">Journey map</a>
         <a href="#evaluar">Evaluar</a>
