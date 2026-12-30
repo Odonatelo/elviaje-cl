@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
+import DestinationReview from './DestinationReview';
 import { MapPinned, MessageCircle } from 'lucide-react';
 import './smart.css';
 
@@ -28,24 +29,6 @@ const journey = [
     destination: 'Revisa si la mejora funcionó y actualiza la información que publican los equipos de marketing.',
   },
 ];
-
-function downloadReview(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const report = [
-    'El Viaje · Evaluación del destino',
-    'Lugar: ' + data.get('place'),
-    'Etapa: ' + data.get('stage'),
-    'Evaluación: ' + data.get('rating') + ' de 5',
-    'Comentario: ' + data.get('comment'),
-  ].join('\n');
-  const url = URL.createObjectURL(new Blob([report], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'evaluacion-del-destino.txt';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 export default function SmartDestinations({ siteHref }: { siteHref: (path: string) => string }) {
   const [stage, setStage] = useState(0);
@@ -102,24 +85,7 @@ export default function SmartDestinations({ siteHref }: { siteHref: (path: strin
           </article>
         </div>
       </section>
-      <section className="smart-width smart-section smart-review" id="evaluar">
-        <div>
-          <p className="smart-kicker">La voz del viajero</p>
-          <h2>¿Qué mejorarías de tu visita?</h2>
-          <p>Usa el mapa para conocer el contexto de tu destino y evalúa un momento de tu viaje. Descarga tu comentario y compártelo con tu operador o con la oficina de turismo local.</p>
-          <p className="smart-note">La evaluación se prepara en tu dispositivo. Tú decides a quién enviarla.</p>
-        </div>
-        <form onSubmit={downloadReview}>
-          <label>Destino<input name="place" required maxLength={120} placeholder="Comuna o localidad" /></label>
-          <label>Etapa del viaje<select name="stage">{journey.map(item => <option key={item.stage}>{item.stage}</option>)}</select></label>
-          <label>¿Cómo fue tu experiencia?<select name="rating" required defaultValue="">
-            <option value="" disabled>Elige una valoración</option>
-            {['Muy mala', 'Mala', 'Regular', 'Buena', 'Excelente'].map((label, i) => <option key={label} value={i + 1}>{i + 1} · {label}</option>)}
-          </select></label>
-          <label>Comentario<textarea name="comment" rows={3} required maxLength={1200} placeholder="¿Qué pasó y qué cambiarías?" /></label>
-          <button className="smart-button">Descargar evaluación</button>
-        </form>
-      </section>
+      <DestinationReview />
     </main>
     <footer><div className="smart-width"><h2>¿Qué decisión necesita tomar tu destino?</h2>
       <p>En El Viaje diseñamos paneles y aplicaciones que conectan los datos de turismo con la experiencia de quienes visitan y habitan el territorio.</p>
@@ -127,3 +93,4 @@ export default function SmartDestinations({ siteHref }: { siteHref: (path: strin
     </div></footer>
   </div>;
 }
+
