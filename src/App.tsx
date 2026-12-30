@@ -3,6 +3,7 @@ import { useState, type CSSProperties } from 'react';
 import SmartDestinations from './SmartDestinations';
 import Tourmaps from './Tourmaps';
 import Editions from './Editions';
+import VisitorProfiles from './VisitorProfiles';
 
 const siteBase = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const siteHref = (path: string) => siteBase + path;
@@ -116,6 +117,7 @@ function VisitorInsightsPage() {
     </section>
 
     <section className="tourism-lab__profiles" aria-labelledby="profiles-title">
+      <a className="tourism-lab__header-cta" href={siteHref('/perfiles/')}>Perfiles de turistas internacionales y mapa de empatía</a>
       <div className="tourism-lab__section-intro"><p className="tourism-lab__eyebrow"><UsersRound size={14} aria-hidden="true" />Del movimiento a la motivación</p><h2 id="profiles-title">Cuatro formas de<br /><em>sentirse visitante.</em></h2><p>Una herramienta lúdica para idear, no una etiqueta para encasillar. Elige una constelación y descubre qué le puede importar.</p></div>
       <div className="tourism-lab__profile-board">
         <div className="tourism-lab__profile-tabs" role="tablist" aria-label="Perfiles de visitantes">
@@ -235,6 +237,7 @@ export default function App() {
   const pagePath = typeof window !== 'undefined' ? (window.location.pathname.slice(siteBase.length).replace(/\/+$/, '') || '/') : '/';
   if (pagePath === '/') return <WelcomeIntro />;
   if (pagePath === '/visitantes') return <VisitorInsightsPage />;
+  if (pagePath === '/perfiles') return <VisitorProfiles siteHref={siteHref} />;
   if (pagePath === '/comunidad') return <CommunityPage />;
   if (pagePath === '/destinos-smart') return <SmartDestinations siteHref={siteHref} />;
   if (pagePath === '/tourmaps') return <Tourmaps siteHref={siteHref} />;

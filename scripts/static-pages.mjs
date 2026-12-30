@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const routes = ['consultoria', 'visitantes', 'comunidad', 'destinos-smart', 'tourmaps', 'ediciones'];
+const routes = ['consultoria', 'visitantes', 'comunidad', 'destinos-smart', 'tourmaps', 'ediciones', 'perfiles'];
 const html = fs.readFileSync('dist/index.html', 'utf8');
 for (const route of routes) {
   fs.mkdirSync(`dist/${route}`, {recursive:true});
@@ -17,7 +17,12 @@ for (const route of routes) {
       .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, '$1Guías de campo, juegos y publicaciones de El Viaje. Asesoría editorial para universidades y gremios de la industria turística.')
       .replace('</head>', '<meta property="og:image" content="https://www.elviaje.cl/ediciones/memorice.webp" /></head>')
     : output;
-  fs.writeFileSync(`dist/${route}/index.html`, document);
+  const profiles = route === 'perfiles'
+    ? html.replaceAll('El Viaje — Consultoría en Interpretación del Patrimonio', 'Perfiles de turistas que visitan Chile · El Viaje')
+      .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, '$1Combina cinco perfiles de viajeros internacionales y explora sus motivaciones, desafíos y mercados de origen en el mapa de empatía de Chile.')
+      .replace('</head>', '<meta property="og:image" content="https://www.elviaje.cl/perfiles-chile.webp" /></head>')
+    : document;
+  fs.writeFileSync(`dist/${route}/index.html`, profiles);
 }
 fs.writeFileSync('dist/404.html', html);
 fs.writeFileSync('dist/.nojekyll', '');

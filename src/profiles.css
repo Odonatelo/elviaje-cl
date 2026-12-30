@@ -1,0 +1,42 @@
+.profiles-intro { padding: 3rem 0; }
+.tourism-lab__profiles > .tourism-lab__header-cta { grid-column: 1 / -1; justify-self: start; }
+.profiles h1 { max-width: none; font-size: clamp(2.6rem, 5.2vw, 4.8rem); }
+.profiles-choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; }
+.profiles-choices button { cursor: pointer; background: white; border-radius: .8rem; overflow: hidden; text-align: left; display: flex; flex-direction: column; }
+.profiles-choices button[aria-pressed=true] { box-shadow: 0 0 0 3px #28604a; background: #18382e; color: white; }
+.profiles-art { width: 100%; aspect-ratio: 3/5; background-size: 500% 100%; background-repeat: no-repeat; }
+.profiles-name { display: flex; align-items: center; justify-content: space-between; gap: .3rem; padding: .8rem; font-weight: 750; font-size: .96rem; }
+.profiles-name svg { flex-shrink: 0; color: #f5c96a; }
+.profiles-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+.profiles-tools button { cursor: pointer; font-size: .9rem; font-weight: 700; padding: .65rem 1rem; border-radius: 2rem; border: 1px solid #18382e; }
+.profiles-tools button:disabled { opacity: .5; cursor: default; }
+.profiles-map { background: #e8eee2; }
+.profiles-grid, .profiles-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+.profiles-grid article { padding: 1.4rem; border-radius: .8rem; background: #faf9f4; }
+.profiles h3 { font-size: 1.4rem; }
+.profiles ul { margin-top: 1rem; list-style: disc; padding-left: 1.1rem; }
+.profiles li { margin: .45rem 0; }
+.profiles-evidence { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid #b4c8bd; }
+.profiles-evidence p { font-size: 1rem; margin: 0 0 .65rem; }
+.profiles-evidence a, .profiles-sources a { text-decoration: underline; text-underline-offset: 4px; }
+.profiles-stats strong { display: block; font: 750 2.25rem Outfit, sans-serif; }
+.profiles-stats p { font-size: .95rem; }
+.profiles table { width: 100%; font-variant-numeric: tabular-nums; font-size: .96rem; }
+.profiles caption { text-align: left; font-weight: 750; font-size: 1.2rem; margin: 1rem 0; }
+.profiles th, .profiles td { padding: .85rem .2rem; text-align: right; border-bottom: 1px solid #c6d5c9; }
+.profiles th:first-child { text-align: left; }
+.profiles #datos h3 { margin-top: 2.6rem; }
+@media(max-width: 900px) {
+  .profiles-choices, .profiles-grid { grid-template-columns: repeat(2,1fr); }
+  .profiles-choices button:last-child { grid-column: 1/-1; flex-direction: row; align-items: center; }
+  .profiles-choices button:last-child .profiles-art { width: calc(50% - .325rem); flex-shrink: 0; }
+  .profiles-stats, .profiles-evidence { grid-template-columns: 1fr; }
+  .profiles-stats p { margin-bottom: 0; }
+  .smart-nav nav { flex-wrap: wrap; }
+}
+@media(max-width: 570px) {
+  .profiles-grid { grid-template-columns: 1fr; }
+  .profiles table { font-size: .8rem; }
+  .profiles-name { font-size: .87rem; padding: .65rem; }
+  .profiles th:first-child { max-width: 7rem; }
+}
